@@ -1,0 +1,129 @@
+/* ===== SEÇÃO REGRAS R1 ===== */
+.regras-r1 {
+    background: linear-gradient(180deg, #061a2b 0%, #0b2845 100%);
+    color: #d0e8ff;
+    padding: 80px 20px;
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .regras-r1 .container {
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  
+  .regras-r1 .titulo {
+    color: #61b4ff;
+    font-size: 2.8em;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    text-shadow: 0 0 10px rgba(97, 180, 255, 0.5);
+  }
+  
+  .regras-r1 .subtitulo {
+    color: #a7d5ff;
+    font-size: 1.3em;
+    margin-bottom: 40px;
+    font-weight: 500;
+    opacity: 0.9;
+  }
+  
+  .regras-r1 .introducao {
+    font-size: 1.1em;
+    line-height: 1.8;
+    color: #cfe8ff;
+    margin-bottom: 50px;
+  }
+  
+  .regras-r1 .regra {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(97, 180, 255, 0.2);
+    border-radius: 15px;
+    padding: 25px 30px;
+    margin-bottom: 30px;
+    text-align: left;
+    backdrop-filter: blur(6px);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  .regras-r1 .regra:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 20px rgba(97, 180, 255, 0.25);
+  }
+  
+  .regras-r1 .regra h3 {
+    color: #61b4ff;
+    font-size: 1.6em;
+    margin-bottom: 15px;
+    border-left: 4px solid #61b4ff;
+    padding-left: 10px;
+  }
+  
+  .regras-r1 .regra ul {
+    list-style: none;
+    padding: 0;
+  }
+  
+  .regras-r1 .regra ul li {
+    color: #e3f3ff;
+    font-size: 1.05em;
+    line-height: 1.8;
+    margin-bottom: 8px;
+    padding-left: 15px;
+    position: relative;
+  }
+  
+  .regras-r1 .regra ul li::before {
+    content: "⚡";
+    color: #61b4ff;
+    position: absolute;
+    left: -5px;
+  }
+  
+  .regras-r1 .quote {
+    text-align: center;
+    background: rgba(97, 180, 255, 0.1);
+    border: 1px solid rgba(97, 180, 255, 0.3);
+    color: #b8e1ff;
+    font-style: italic;
+    padding: 40px;
+    border-radius: 20px;
+    margin-top: 50px;
+    box-shadow: 0 0 15px rgba(97, 180, 255, 0.2);
+  }
+  
+  /* ===== Animações ===== */
+  .anim-fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeIn 1s ease forwards;
+  }
+  
+  .anim-slide-up {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: slideUp 1s ease forwards;
+  }
+  
+  @keyframes fadeIn {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes slideUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+body{
+    background-color: #061a2b;
+}  
+td{
+    color: aliceblue;
+}

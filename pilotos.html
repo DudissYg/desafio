@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- mobile metas -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="initial-scale=1, maximum-scale=1">
+    <link rel="shortcut icon" href="images/favicon.png" type="">
+    <!-- site metas -->
+    <title>Pilotos</title>
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <!-- bootstrap css -->
+    <link rel="stylesheet" type="text/css" href="css/bootstrap.min.css">
+    <!-- style css -->
+    <link rel="stylesheet" type="text/css" href="css/style.css">
+    <!-- Responsive-->
+    <link rel="stylesheet" href="css/responsive.css">
+    <!-- fevicon -->
+    <link rel="icon" href="images/fevicon.png" type="image/gif" />
+    <!-- font css -->
+    <link href="https://fonts.googleapis.com/css?family=Poppins:400,500,600,700&display=swap" rel="stylesheet">
+    <!-- Scrollbar Custom CSS -->
+    <link rel="stylesheet" href="css/jquery.mCustomScrollbar.min.css">
+    <!-- Tweaks for older IEs-->
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/font-awesome/4.0.3/css/font-awesome.css">
+    <!-- font awesome css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pilotos - Cálculos Automáticos (com Login)</title>
+<style>
+:root{--accent:#00aaff;--bg1:#020024;--bg2:#001144;--card:#0b0b1a}
+*{box-sizing:border-box}
+body {
+  font-family: 'Segoe UI', sans-serif;
+  color: white;
+  text-align: center;
+  overflow-x: hidden;
+  background: radial-gradient(circle at center, var(--bg1) 0%, var(--bg2) 40%, #000000 100%);
+  animation: fundo 12s infinite alternate ease-in-out;
+  margin:0;
+}
+@keyframes fundo { 0% { background-position: 0% 0%; } 100% { background-position: 100% 100%; } }
+
+section {
+  margin: 30px auto;
+  width: 80%;
+  max-width:900px;
+  background: var(--card);
+  border-radius: 15px;
+  padding: 25px;
+  box-shadow: 0 0 20px #00aaff66;
+  transition: transform 0.3s;
+}
+section:hover { transform: scale(1.02); }
+select, button, input {
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  margin: 10px;
+  background: #001f3f;
+  color: #00ffff;
+  font-weight: bold;
+  box-shadow: 0 0 8px #00aaff55;
+}
+button { background: var(--accent); color: black; font-weight: bold; cursor: pointer; transition: 0.3s; }
+button:hover { background: #0088ff; box-shadow: 0 0 15px #00aaff; }
+.resultado { margin-top: 20px; font-size: 18px; background: #111; padding: 25px; border-radius: 10px; box-shadow: 0 0 12px #00aaff55; animation: brilho 3s infinite alternate; }
+@keyframes brilho { 0% { box-shadow: 0 0 12px #00aaff55; } 100% { box-shadow: 0 0 25px #00aaffaa; } }
+/* Login modal */
+#loginOverlay{position:fixed;inset:0;background:rgba(0,0,0,0.7);display:flex;align-items:center;justify-content:center;padding:20px;z-index:999}
+#loginBox{width:100%;max-width:420px;background:linear-gradient(180deg,#071229,#0b2540);padding:22px;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,0.6);border:1px solid rgba(255,255,255,0.04)}
+#loginBox h2{margin:0 0 10px;color:var(--accent)}
+.form-row{display:flex;flex-direction:column;align-items:flex-start;margin:10px 0}
+.form-row label{font-size:14px;color:#bfeeff;margin-bottom:6px}
+.form-row input{width:100%;padding:10px;border-radius:8px;background:#02182a;color:#dff7ff}
+.small{font-size:13px;color:#9fd8ff}
+#error{color:#ffb3b3;margin-top:6px}
+#logoutBtn{position:fixed;right:18px;top:18px;padding:8px 12px;border-radius:10px;background:#111;color:var(--accent);box-shadow:0 0 10px #00aaff55;border:1px solid rgba(0,170,255,0.12);cursor:pointer;display:none}
+</style>
+</head>
+<body>
+    <header class="header_section">
+        <div class="container">
+           <nav class="navbar navbar-expand-lg custom_nav-container ">
+  
+              <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
+                 aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                 <span class=""> </span>
+              </button>
+  
+              <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                 <ul class="navbar-nav  ">
+                    <li class="nav-item active">
+                       <a class="nav-link" href="">Home <span class="sr-only">(current)</span></a>
+                    </li>
+                    <li class="nav-item">
+                       <a class="nav-link" href="Informações.html"> Informações </a>
+                    </li>
+                    <li class="nav-item">
+                       <a class="nav-link" href="EquipeLider.html"> Líderes</a>
+                    </li>
+                    <li class="nav-item">
+                       <a class="nav-link navbar-brand" href=""> <span><span>R1</span></span></a>
+                    </li>
+                    <li class="nav-item">
+                       <a class="nav-link" href="equipe.html"> Equipes</a>
+                    </li>
+                    <li class="nav-item">
+                       <a class="nav-link" href="pilotos.html"> Pilotos</a>
+                    </li>
+                    <li class="nav-item">
+                       <a class="nav-link " href="fans.html"> Fãns </a>
+                    </li>
+                 </ul>
+              </div>
+           </nav>
+        </div>
+     </header>
+
+<header>Sistema de Estratégia do Piloto</header>
+
+<!-- Logout button -->
+<button id="logoutBtn">Sair</button>
+
+<!-- Login overlay -->
+<div id="loginOverlay" aria-hidden="false">
+  <div id="loginBox" role="dialog" aria-labelledby="loginTitle">
+    <h2 id="loginTitle">Entrar</h2>
+    <div class="form-row">
+      <label for="username">Usuário</label>
+      <input id="username" type="text" placeholder="Usuário" autocomplete="username">
+    </div>
+    <div class="form-row">
+      <label for="password">Senha</label>
+      <input id="password" type="password" placeholder="••••••" autocomplete="current-password">
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px">
+      <label style="display:flex;align-items:center;gap:8px" class="small"><input id="remember" type="checkbox"> Lembrar</label>
+      <button id="loginBtn">Entrar</button>
+    </div>
+    <div id="error" role="status" aria-live="polite"></div>
+  </div>
+</div>
+
+<!-- Conteúdo principal -->
+<main id="appContent" style="display:none">
+  <section>
+    <h2>Escolha a Pista e o Carro</h2>
+    <select id="pista">
+      <option value="1">Pista 1 - Los Angeles</option>
+      <option value="2">Pista 2 - Barcelona</option>
+      <option value="3">Pista 3 - Tóquio</option>
+    </select>
+
+    <select id="carro">
+      <option value="1">Dodge Charger</option>
+      <option value="2">Nissan GTR</option>
+      <option value="3">Toyota Supra</option>
+    </select>
+
+    <button onclick="calcular()">Calcular Estratégia</button>
+
+    <div class="resultado" id="resultado"></div>
+  </section>
+</main>
+
+<script>
+// ---------- LOGIN FUNCIONAL ----------
+// Usuário: Roberto
+// Senha: 1234
+const USERS = [{ user: 'roberto', pass: '1234' }];
+
+const loginOverlay = document.getElementById('loginOverlay');
+const loginBtn = document.getElementById('loginBtn');
+const logoutBtn = document.getElementById('logoutBtn');
+const errorBox = document.getElementById('error');
+
+function showApp() {
+  document.getElementById('appContent').style.display = 'block';
+  loginOverlay.style.display = 'none';
+  logoutBtn.style.display = 'inline-block';
+}
+function hideApp() {
+  document.getElementById('appContent').style.display = 'none';
+  loginOverlay.style.display = 'flex';
+  logoutBtn.style.display = 'none';
+}
+
+function checkStoredSession(){
+  const session = localStorage.getItem('piloto_session');
+  if(session) {
+    showApp();
+  } else {
+    hideApp();
+  }
+}
+
+loginBtn.addEventListener('click', () => {
+  const username = document.getElementById('username').value.trim().toLowerCase();
+  const password = document.getElementById('password').value;
+  const remember = document.getElementById('remember').checked;
+
+  const valid = USERS.find(u => u.user.toLowerCase() === username && u.pass === password);
+  if(valid){
+    errorBox.textContent = '';
+    if(remember) localStorage.setItem('piloto_session', username);
+    else sessionStorage.setItem('piloto_session_temp', username);
+    showApp();
+  } else {
+    errorBox.textContent = 'Usuário ou senha inválidos — tente novamente.';
+  }
+});
+
+logoutBtn.addEventListener('click', () => {
+  localStorage.removeItem('piloto_session');
+  sessionStorage.removeItem('piloto_session_temp');
+  document.getElementById('username').value = '';
+  document.getElementById('password').value = '';
+  document.getElementById('remember').checked = false;
+  hideApp();
+});
+
+[document.getElementById('username'), document.getElementById('password')].forEach(el=>{
+  el.addEventListener('keydown', (e)=>{ if(e.key === 'Enter') loginBtn.click(); });
+});
+
+checkStoredSession();
+
+function calcular() {
+  const pista = document.getElementById('pista').value;
+  const carro = document.getElementById('carro').value;
+
+  const pistas = {
+    1: { nome: "Los Angeles", distancia: 4200, clima: 30 },
+    2: { nome: "Barcelona", distancia: 3800, clima: 27 },
+    3: { nome: "Tóquio", distancia: 5000, clima: 22 }
+  };
+
+  const carros = {
+    1: { nome: "Dodge Charger", consumo: 0.4, pneus: 12 },
+    2: { nome: "Nissan GTR", consumo: 0.35, pneus: 10 },
+    3: { nome: "Toyota Supra", consumo: 0.38, pneus: 11 }
+  };
+
+  const pistaSel = pistas[pista];
+  const carroSel = carros[carro];
+
+  let fatorClima = 1 + ((pistaSel.clima - 25) * 0.01);
+  if (fatorClima < 0.9) fatorClima = 0.9;
+
+  const litros = ((pistaSel.distancia * carroSel.consumo / 100) * fatorClima).toFixed(1);
+  const trocas = Math.ceil((pistaSel.distancia / 1000) * (carroSel.pneus / 10) * fatorClima);
+
+  let climaMsg = "";
+  if (pistaSel.clima >= 30) climaMsg = " Calor intenso! Prepare-se para alto desgaste dos pneus.";
+  else if (pistaSel.clima <= 20) climaMsg = "Temperatura baixa — desempenho melhor, mas cuidado com aderência.";
+  else climaMsg = " Clima equilibrado, ótimo para rendimento.";
+
+  document.getElementById('resultado').innerHTML = `
+    <h3>Estratégia de Corrida para ${carroSel.nome}</h3>
+    <p><b>Pista:</b> ${pistaSel.nome} (${pistaSel.distancia} m)</p>
+    <p><b>Temperatura:</b> ${pistaSel.clima}°C</p>
+    <p><b>Combustível necessário:</b> ${litros} litros</p>
+    <p><b>Trocas de pneus estimadas:</b> ${trocas}</p>
+    <p><b>Condições Climáticas:</b> ${climaMsg}</p>
+    <p><i>O sistema ajusta automaticamente o cálculo de consumo e desgaste conforme a temperatura.</i></p>
+  `;
+}
+</script>
+
+</body>
+</html>
